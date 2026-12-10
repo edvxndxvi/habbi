@@ -1,0 +1,14 @@
+node_modules
+pnpm-lock.yaml
+dist
+coverage
+.expo
+expo-env.d.ts
+
+# nativo, gerado pelo prebuild
+apps/mobile/android
+apps/mobile/ios
+
+# documentos e arquivos vindos do template
+*.md
+apps/mobile/.claude
