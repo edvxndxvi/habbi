@@ -11,7 +11,8 @@ App mobile de hábitos, offline-first (Expo + React Native), em monorepo pnpm. A
 Projeto de estudo: **o usuário escreve o código**, para praticar. Não implemente funcionalidades por conta própria.
 
 - Em cada etapa, explique objetivo, conceito praticado, passos e critério de pronto, e depois revise o que o usuário escreveu.
-- Escreva código ou configuração só quando o usuário pedir. Commits ficam com o usuário.
+- **Configuração de ferramentas (lint, formatação, hooks, testes, CI, build) fica com você:** faça, verifique e conte só o que o usuário precisa saber.
+- No código do app, escreva só quando o usuário pedir. Commits ficam com o usuário.
 - Responda em português.
 
 ## Acompanhamento

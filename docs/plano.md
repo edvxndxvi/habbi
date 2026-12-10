@@ -6,16 +6,15 @@ Projeto de estudo, para praticar conceitos de ambiente profissional (monorepo, T
 
 ## Onde estamos
 
-**Fase 0, em andamento** (atualizado em 09/12/2026). O app roda no emulador Android com development build.
+**Fase 0, em andamento** (atualizado em 10/12/2026). O app roda no emulador Android com development build.
 
-Próximos passos:
+PR #1 (app Expo e documentação) já está na `main`.
 
-1. Push da branch `chore/mobile-app`, PR e merge.
-2. ESLint, Prettier e `.editorconfig`.
+ESLint, Prettier e `.editorconfig` concluídos na branch `chore/lint` (falta PR e merge). Próximo passo: husky, lint-staged e commitlint.
 
 ## Modo de trabalho
 
-Quem desenvolve escreve o código; o assistente guia e revisa. Em cada etapa: objetivo, conceito praticado, passos e critério de pronto. Configurações repetitivas podem ser delegadas.
+Quem desenvolve escreve o código; o assistente guia e revisa. Em cada etapa: objetivo, conceito praticado, passos e critério de pronto. Configuração de ferramentas (lint, formatação, hooks, CI) fica com o assistente, que resume o que é preciso saber.
 
 Fluxo: branch curta → PR → squash merge na `main`, com commits no padrão Conventional Commits.
 
@@ -44,7 +43,8 @@ Fluxo: branch curta → PR → squash merge na `main`, com commits no padrão Co
 - [x] Development build rodando no emulador Android
 - [x] TypeScript strict e alias `@/`
 - [ ] Pastas `src/components`, `domain`, `services`, `utils` (criar conforme o uso)
-- [ ] ESLint, Prettier, `.editorconfig`
+- [x] ESLint (`apps/mobile`), Prettier, `.editorconfig` e `.gitattributes` (raiz)
+- [x] Scripts `lint`, `typecheck`, `format` e `format:check` na raiz
 - [ ] husky + lint-staged + commitlint
 - [ ] Jest com um primeiro teste em `domain/`
 - [ ] CI: install com cache do pnpm, `lint`, `typecheck`, `test` em todo PR
