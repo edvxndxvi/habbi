@@ -10,7 +10,7 @@ Projeto de estudo, para praticar conceitos de ambiente profissional (monorepo, T
 
 PR #1 (app Expo e documentação) já está na `main`.
 
-ESLint, Prettier e `.editorconfig` concluídos na branch `chore/lint` (falta PR e merge). Próximo passo: husky, lint-staged e commitlint.
+ESLint, Prettier e `.editorconfig` concluídos na branch `chore/lint` (falta PR e merge). CI criado na branch `chore/ci`, aguardando a primeira execução no GitHub. Husky, lint-staged e commitlint foram descartados (10/12/2026).
 
 ## Modo de trabalho
 
@@ -31,7 +31,7 @@ Fluxo: branch curta → PR → squash merge na `main`, com commits no padrão Co
 | HTTP | Axios | Só na fase de backend |
 | Anéis | `react-native-svg`, componentes próprios | Biblioteca de gráfico só na fase 5 |
 | Testes | Jest (`jest-expo`), React Native Testing Library, Maestro | |
-| Qualidade | TypeScript strict, ESLint, Prettier, husky, lint-staged, commitlint | |
+| Qualidade | TypeScript strict, ESLint, Prettier; Conventional Commits por convenção, sem hooks | |
 | CI | GitHub Actions | CD adiado |
 | Monorepo | pnpm workspaces | Turborepo adiado até existir um 2º pacote ou o CI ficar lento |
 
@@ -45,13 +45,12 @@ Fluxo: branch curta → PR → squash merge na `main`, com commits no padrão Co
 - [ ] Pastas `src/components`, `domain`, `services`, `utils` (criar conforme o uso)
 - [x] ESLint (`apps/mobile`), Prettier, `.editorconfig` e `.gitattributes` (raiz)
 - [x] Scripts `lint`, `typecheck`, `format` e `format:check` na raiz
-- [ ] husky + lint-staged + commitlint
 - [ ] Jest com um primeiro teste em `domain/`
-- [ ] CI: install com cache do pnpm, `lint`, `typecheck`, `test` em todo PR
+- [ ] CI (`.github/workflows/ci.yml`): `format:check`, `lint`, `typecheck` no push das branches; `expo-doctor` e `expo export` no PR para a `main` (`test` entra com o Jest)
 - [ ] Proteção da `main` (exige repositório público ou GitHub Pro), template de PR, convenções
 - [ ] ADRs em `docs/adr/`
 
-**Pronto quando:** um PR de teste passa no CI e um commit fora do padrão é barrado localmente.
+**Pronto quando:** um PR de teste passa no CI.
 
 ## Fase 1 — Domínio puro com TDD
 
@@ -88,7 +87,6 @@ Escrever o teste a partir do requisito, ver falhar, implementar.
 - [ ] `ProgressRing`, `DayCell`, `HabitRow`
 - [ ] Abas Hoje, Progresso, Hábitos, Ajustes
 - [ ] Acessibilidade: alvo ≥ 44 px, estado nunca só por cor, testes com RNTL
-- [ ] CI: `expo-doctor` e `expo export`
 
 ## Fase 4 — Fatias verticais
 
