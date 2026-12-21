@@ -1,3 +1,75 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Cores do tema (Habbi design system v3), em canais RGB.
+   Fora de @layer: senão o Tailwind descarta o bloco .dark:root. */
+:root {
+  --background: 242 242 245; /* #F2F2F5 */
+  --foreground: 15 16 32; /* #0F1020 */
+  --card: 255 255 255; /* #FFFFFF */
+  --card-foreground: 15 16 32; /* #0F1020 */
+  --popover: 255 255 255; /* #FFFFFF */
+  --popover-foreground: 15 16 32; /* #0F1020 */
+  --primary: 17 18 30; /* #11121E */
+  --primary-foreground: 244 244 248; /* #F4F4F8 */
+  --secondary: 240 240 244; /* #F0F0F4 */
+  --secondary-foreground: 15 16 32; /* #0F1020 */
+  --muted: 240 240 244; /* #F0F0F4 */
+  --muted-foreground: 85 86 106; /* #55566A */
+  --accent: 233 233 254; /* #E9E9FE */
+  --accent-foreground: 15 16 32; /* #0F1020 */
+  --destructive: 240 82 74; /* #F0524A */
+  --destructive-foreground: 255 255 255; /* #FFFFFF */
+  --border: 230 230 238; /* #E6E6EE */
+  --input: 240 240 244; /* #F0F0F4 */
+  --ring: 45 45 160; /* #2D2DA0 */
+  --track: 230 230 238; /* #E6E6EE */
+  --status-done: 22 162 86; /* #16A256 */
+  --status-done-soft: 226 245 233; /* #E2F5E9 */
+  --status-partial: 245 158 11; /* #F59E0B */
+  --status-partial-soft: 253 241 220; /* #FDF1DC */
+  --status-missed: 240 82 74; /* #F0524A */
+  --status-missed-soft: 253 228 226; /* #FDE4E2 */
+  --status-relapse: 176 63 224; /* #B03FE0 */
+  --status-relapse-soft: 244 229 251; /* #F4E5FB */
+  --status-paused: 140 140 160; /* #8C8CA0 */
+  --status-paused-soft: 236 236 242; /* #ECECF2 */
+  --status-periodic: 11 107 102; /* #0B6B66 */
+  --status-periodic-soft: 221 242 239; /* #DDF2EF */
+}
+
+.dark:root {
+  --background: 9 9 15; /* #09090F */
+  --foreground: 244 244 248; /* #F4F4F8 */
+  --card: 21 21 31; /* #15151F */
+  --card-foreground: 244 244 248; /* #F4F4F8 */
+  --popover: 21 21 31; /* #15151F */
+  --popover-foreground: 244 244 248; /* #F4F4F8 */
+  --primary: 244 244 248; /* #F4F4F8 */
+  --primary-foreground: 17 18 30; /* #11121E */
+  --secondary: 30 30 42; /* #1E1E2A */
+  --secondary-foreground: 244 244 248; /* #F4F4F8 */
+  --muted: 30 30 42; /* #1E1E2A */
+  --muted-foreground: 180 180 198; /* #B4B4C6 */
+  --accent: 35 35 74; /* #23234A */
+  --accent-foreground: 244 244 248; /* #F4F4F8 */
+  --destructive: 255 122 112; /* #FF7A70 */
+  --destructive-foreground: 17 18 30; /* #11121E */
+  --border: 42 42 56; /* #2A2A38 */
+  --input: 30 30 42; /* #1E1E2A */
+  --ring: 215 247 91; /* #D7F75B */
+  --track: 42 42 56; /* #2A2A38 */
+  --status-done: 65 217 138; /* #41D98A */
+  --status-done-soft: 16 48 31; /* #10301F */
+  --status-partial: 251 179 58; /* #FBB33A */
+  --status-partial-soft: 51 37 12; /* #33250C */
+  --status-missed: 255 122 112; /* #FF7A70 */
+  --status-missed-soft: 58 22 20; /* #3A1614 */
+  --status-relapse: 210 123 245; /* #D27BF5 */
+  --status-relapse-soft: 46 22 64; /* #2E1640 */
+  --status-paused: 126 126 146; /* #7E7E92 */
+  --status-paused-soft: 38 38 52; /* #262634 */
+  --status-periodic: 110 216 210; /* #6ED8D2 */
+  --status-periodic-soft: 15 42 40; /* #0F2A28 */
+}
