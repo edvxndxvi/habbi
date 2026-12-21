@@ -6,11 +6,13 @@ Projeto de estudo, para praticar conceitos de ambiente profissional (monorepo, T
 
 ## Onde estamos
 
-**Fase 0, em andamento** (atualizado em 10/12/2026). O app roda no emulador Android com development build.
+**Começando a Fase 1** (atualizado em 11/12/2026). O app roda no emulador Android com development build.
 
 PR #1 (app Expo e documentação) já está na `main`.
 
-ESLint, Prettier e `.editorconfig` concluídos na branch `chore/lint` (falta PR e merge). CI criado na branch `chore/ci`, aguardando a primeira execução no GitHub. Husky, lint-staged e commitlint foram descartados (10/12/2026).
+ESLint, Prettier, `.editorconfig` e CI já estão na `main` (PRs #2 e #3). ADRs criados na branch `docs/adr`. Husky, lint-staged e commitlint foram descartados (10/12/2026).
+
+**Fase 0 concluída.** Próximo passo: NativeWind, primeiro item da Fase 1.
 
 ## Modo de trabalho
 
@@ -42,57 +44,58 @@ Fluxo: branch curta → PR → squash merge na `main`, com commits no padrão Co
 - [x] App Expo + Expo Router em `apps/mobile`
 - [x] Development build rodando no emulador Android
 - [x] TypeScript strict e alias `@/`
-- [ ] Pastas `src/components`, `domain`, `services`, `utils` (criar conforme o uso)
 - [x] ESLint (`apps/mobile`), Prettier, `.editorconfig` e `.gitattributes` (raiz)
 - [x] Scripts `lint`, `typecheck`, `format` e `format:check` na raiz
-- [ ] Jest com um primeiro teste em `domain/`
-- [ ] CI (`.github/workflows/ci.yml`): `format:check`, `lint`, `typecheck` no push das branches; `expo-doctor` e `expo export` no PR para a `main` (`test` entra com o Jest)
-- [ ] Proteção da `main` (exige repositório público ou GitHub Pro), template de PR, convenções
-- [ ] ADRs em `docs/adr/`
+- [x] CI (`.github/workflows/ci.yml`): `format:check`, `lint`, `typecheck` no push das branches; `expo-doctor` e `expo export` no PR para a `main` (`test` entra com o Jest)
+- [x] Proteção da `main` (exige repositório público ou GitHub Pro), template de PR, convenções
+- [x] ADRs em [`docs/adr/`](adr/README.md)
 
 **Pronto quando:** um PR de teste passa no CI.
 
-## Fase 1 — Domínio puro com TDD
+## Como as fases funcionam (ordem revista em 11/12/2026)
 
-Escrever o teste a partir do requisito, ver falhar, implementar.
+Primeiro uma base visível, depois dados reais, e então regras com TDD. Duas regras evitam retrabalho:
 
-- [ ] Tipos, schemas Zod e utilitários de data (semana de domingo a sábado, `YYYY-MM-DD`)
-- [ ] `ruleAt`, `targetAt`, `slotsAt`, `isPaused`
-- [ ] `habitProgress`
-- [ ] `dayRing`, `weekRing`, `monthRing`
-- [ ] `streak`, `perfectCount`
-- [ ] `quitCounter`, `cleanDays`
-- [ ] `pendingItems`
-- [ ] `nextDue`, `computeNextReminders`
-- [ ] Casos de borda: troca de tipo no meio da semana, slot removido, pausa em aberto, check retroativo, virada de mês e semana, `start_date` no passado
-- [ ] CI com cobertura mínima de 90% em `domain/`
+- **Cálculo não mora em componente.** Mesmo sem teste ainda, progresso, datas e sequência ficam em `domain/`.
+- **Tipos e tabelas nascem quando são usados**, seguindo a seção 7 dos requisitos.
 
-**Pronto quando:** todas as funções da seção 8 dos requisitos estão cobertas, sem depender de React Native, banco ou relógio.
+## Fase 1 — Base visual (dados fictícios)
 
-## Fase 2 — Banco e serviços
+Uma branch por item, nesta ordem. Dados falsos ficam em `src/mocks/`.
 
-- [ ] Schema Drizzle fiel à seção 7, migrations rodando no início do app
-- [ ] `PRAGMA foreign_keys = ON` + teste do cascade
-- [ ] Serviços: criar e editar (versionando regra), registros, pausas, blocos, exclusão
-- [ ] Testes de integração com SQLite em memória, no CI
-- [ ] Seed de dados de desenvolvimento
+- [ ] NativeWind + tema, com as cores da seção 2.4 e dark mode
+- [ ] Abas Hoje, Progresso, Hábitos e Ajustes
+- [ ] Tela Hoje: `HabitRow` e check que só muda o estado na tela
+- [ ] Formulário de criar hábito (BUILD diário) com React Hook Form + Zod, sem salvar
+- [ ] `ProgressRing` e tela Progresso estática
+- [ ] Componentes do Reusables conforme a necessidade
+- [ ] Acessibilidade: alvo ≥ 44 px, estado nunca só por cor
 
-**Pronto quando:** UC01, UC02, UC03 e UC07–UC11 funcionam via serviço, testados, sem UI.
+**Pronto quando:** dá para navegar pelo app inteiro e ele parece o produto, mesmo sem salvar nada.
 
-## Fase 3 — Fundação de UI
+## Fase 2 — Primeira funcionalidade de verdade
 
-- [ ] NativeWind + tema, com dark mode
-- [ ] Componentes base do Reusables (Button, Text, Input, Dialog, Tabs, Switch, Select, Checkbox)
-- [ ] TanStack Query sobre os serviços, stores Zustand, primeiro formulário com RHF + Zod
-- [ ] `ProgressRing`, `DayCell`, `HabitRow`
-- [ ] Abas Hoje, Progresso, Hábitos, Ajustes
-- [ ] Acessibilidade: alvo ≥ 44 px, estado nunca só por cor, testes com RNTL
+Criar um hábito BUILD diário, listar em Hoje e marcar o check, com os dados salvos.
+
+- [ ] Drizzle + `expo-sqlite`: só as tabelas necessárias, primeira migration, `PRAGMA foreign_keys = ON`
+- [ ] Serviços de criar hábito, listar e marcar
+- [ ] TanStack Query ligando as telas aos serviços, no lugar dos mocks
+
+**Pronto quando:** fecho o app, abro de novo e o hábito e o check continuam lá.
+
+## Fase 3 — Testes e primeiras regras com TDD
+
+- [ ] Jest (`jest-expo`) e `pnpm test` no CI
+- [ ] Testes do que já existe: datas e schemas
+- [ ] TDD em `ruleAt`, `isPaused`, `habitProgress` e `dayRing`
+- [ ] Anéis do Progresso com dados reais
+- [ ] Testes de integração do banco (migrations e cascade)
+- [ ] Cobertura mínima de 90% em `domain/`
 
 ## Fase 4 — Fatias verticais
 
-Cada fatia: 1 a 3 PRs pequenos com tela, hooks e testes.
+A partir daqui, cada feature segue: teste da regra → regra → banco → tela.
 
-- [ ] Criar hábito BUILD diário + tela Hoje + check (RF20)
 - [ ] Quantitativo e slots (RF22, RF23)
 - [ ] Metas semanal e mensal, dias sugeridos, pendentes (RF09–RF12)
 - [ ] PERIODIC, "a cada N dias" e troca de tipo (RF13, RF03)
@@ -103,7 +106,8 @@ Cada fatia: 1 a 3 PRs pequenos com tela, hooks e testes.
 
 ## Fase 5 — Progresso e visualização
 
-- [ ] Tela Progresso: calendário de anéis, resumo do mês, filtro, Semana/Mês (RF24)
+- [ ] Calendário de anéis, resumo do mês, filtro, Semana/Mês (RF24)
+- [ ] `weekRing`, `monthRing`, `streak`, `perfectCount`
 - [ ] Anéis por hábito e heatmap (RF25, RF26)
 - [ ] Gráfico de evolução da meta e "Por hábito no mês" (RF27, RF28)
 - [ ] Teste de performance com 3+ anos de dados (RNF02)
