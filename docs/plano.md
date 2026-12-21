@@ -6,13 +6,11 @@ Projeto de estudo, para praticar conceitos de ambiente profissional (monorepo, T
 
 ## Onde estamos
 
-**Começando a Fase 1** (atualizado em 11/12/2026). O app roda no emulador Android com development build.
+**Começando a Fase 1** (atualizado em 20/12/2026). O app roda no emulador Android com development build.
 
-PR #1 (app Expo e documentação) já está na `main`.
+Fase 0 concluída e na `main` (PRs #1 a #4). NativeWind configurado na branch `chore/nativewind`, falta PR e merge.
 
-ESLint, Prettier, `.editorconfig` e CI já estão na `main` (PRs #2 e #3). ADRs criados na branch `docs/adr`. Husky, lint-staged e commitlint foram descartados (10/12/2026).
-
-**Fase 0 concluída.** Próximo passo: NativeWind, primeiro item da Fase 1.
+Próximo passo: abas Hoje, Progresso, Hábitos e Ajustes.
 
 ## Modo de trabalho
 
@@ -63,7 +61,7 @@ Primeiro uma base visível, depois dados reais, e então regras com TDD. Duas re
 
 Uma branch por item, nesta ordem. Dados falsos ficam em `src/mocks/`.
 
-- [ ] NativeWind + tema, com as cores da seção 2.4 e dark mode
+- [x] NativeWind 4.2 + tema, com as cores da seção 2.4 (`text-status-done` etc.) e dark mode
 - [ ] Abas Hoje, Progresso, Hábitos e Ajustes
 - [ ] Tela Hoje: `HabitRow` e check que só muda o estado na tela
 - [ ] Formulário de criar hábito (BUILD diário) com React Hook Form + Zod, sem salvar
