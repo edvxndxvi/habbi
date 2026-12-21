@@ -18,9 +18,9 @@ export default function RootLayout() {
     <ThemeProvider value={colorScheme === 'dark' ? darkTheme : lightTheme}>
       <Stack
         screenOptions={{
-          headerTitleStyle: { fontFamily: 'PlusJakartaSans_800ExtraBold' },
+          headerShown: false,
         }}>
-        <Stack.Screen name="index" options={{ title: 'Habbi' }} />
+        <Stack.Screen name="(tabs)" />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>

@@ -8,7 +8,7 @@ Projeto de estudo, para praticar conceitos de ambiente profissional (monorepo, T
 
 **Começando a Fase 1** (atualizado em 20/12/2026). O app roda no emulador Android com development build.
 
-Fase 0 concluída e na `main` (PRs #1 a #4). NativeWind configurado na branch `chore/nativewind`, falta PR e merge.
+Fase 0 concluída e na `main` (PRs #1 a #4). NativeWind (`chore/nativewind`) e o tema com cores e fontes (`chore/theme`) estão commitados, falta PR e merge.
 
 Próximo passo: abas Hoje, Progresso, Hábitos e Ajustes.
 
